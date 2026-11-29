@@ -122,6 +122,20 @@ export function createEntitlements({ storage, fetchImpl, now = Date.now, config 
   }
   async function syncAccountSubscription() {
     try {
+      const id = globalThis.FOREVYE_ID;
+      if (id) {
+        await id.ready;
+        if (id.isAuthenticated()) {
+          const rows = await id.subscriptionState(true);
+          const active = rows.filter(x => x.app === APP_ID && x.active && Number(x.expires_at) * 1000 > eff());
+          const rankTier = { pro: 1, premium: 1, unl: 2, unlimited: 2 };
+          active.sort((a,b) => (rankTier[b.tier]||0)-(rankTier[a.tier]||0) || b.expires_at-a.expires_at);
+          accountPlan = active[0] ? (active[0].tier === 'unl' ? 'unlimited' : active[0].tier) : 'free';
+          accountExp = active[0] ? active[0].expires_at * 1000 : 0;
+          emit('account-sync');
+          return;
+        }
+      }
       await globalThis.KR?.ready?.();
       const pair = globalThis.KR?.creds?.(); if (!pair) return;
       const r = await fetch('https://mikroklimakontrolmerkezi.forevye.workers.dev/api/subscriptions/state', {
@@ -131,9 +145,9 @@ export function createEntitlements({ storage, fetchImpl, now = Date.now, config 
       if (!r.ok) return;
       const j = await r.json();
       const rows = (j.subscriptions || []).filter(x => x.app === APP_ID && x.active);
-      const rankTier = { pro: 1, unlimited: 2 };
+      const rankTier = { pro: 1, unl: 2, unlimited: 2 };
       rows.sort((a,b) => (rankTier[b.tier]||0)-(rankTier[a.tier]||0) || b.expires_at-a.expires_at);
-      accountPlan = rows[0]?.tier || 'free';
+      accountPlan = rows[0] ? (rows[0].tier === 'unl' ? 'unlimited' : rows[0].tier) : 'free';
       accountExp = rows[0] ? rows[0].expires_at * 1000 : 0;
       emit('account-sync');
     } catch (_) {}

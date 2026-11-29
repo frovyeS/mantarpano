@@ -3,6 +3,6 @@ export const CONFIG = Object.freeze({ WORLD_W: 4000, WORLD_H: 3000, A4_W: 1123, 
   // --- Premium (Pro / Sınırsız) · Mikro-Klima sunucusuna bağlantı. Ayrıntı: BAGLANTI.md ---
   API_BASE: 'https://mikroklimakontrolmerkezi.forevye.workers.dev',// örn. 'https://mikroklima.KULLANICI.workers.dev'  (boşsa kod girişi "sunucu ayarlanmamış" der)
   REDEEM_PATH: '/api/mantarpano/redeem',  // POST {code, app:'mantarpano', device, v:1}
-  VERIFY_PATH: '',                        // isteğe bağlı: iptal/yenileme kontrolü; boş = kapalı
+  VERIFY_PATH: '/api/mantarpano/verify',   // mevcut Mikro-Klima Worker doğrulama ucu
   PUBLIC_KEY: null,                       // isteğe bağlı: Worker imza açık anahtarı (ECDSA P-256 JWK); doluysa imzasız kod kabul edilmez
-  STORE_URL: '' });                       // Mikro-Klima mağaza adresi (doluysa Premium penceresinde bağlantı çıkar)
+  STORE_URL: 'https://mhaforevye.github.io/nexus-pass/' }); // Nexus Pass mağaza adresi
