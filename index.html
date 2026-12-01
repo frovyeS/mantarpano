@@ -24,7 +24,7 @@
 
 <div id="bar" data-tab="" data-save="idle">
   <div class="tabs" role="group" aria-label="Araç bölümleri">
-    <button data-tab="tools" aria-expanded="false">Çiz</button><button data-tab="add" aria-expanded="false">Ekle</button><button data-tab="card" aria-expanded="false" hidden title="Seçili kartın ayarları">Kart</button><button data-tab="file" aria-expanded="false">Dosya</button><button id="premBtn" title="Pro ve Sınırsız özellikler, kod girişi">✦ Pro</button>
+    <button data-tab="tools" aria-expanded="false">Çiz</button><button data-tab="add" aria-expanded="false">Ekle</button><button data-tab="card" aria-expanded="false" hidden title="Seçili kartın ayarları">Kart</button><button data-tab="file" aria-expanded="false">Dosya</button><button id="premBtn" title="Pro ve Sınırsız özellikler, kod girişi" style="display:none!important" aria-hidden="true" tabindex="-1">✦ Pro</button>
     <span id="modeNow" title="Etkin araç"></span>
     <small id="saveState" role="status" aria-live="polite" title="Otomatik kayıt durumu">Kayıt açık</small>
   </div>
@@ -162,7 +162,7 @@
 <script src="assets/krs/hesap.js"></script>
 <script src="assets/krs/kristal.js"></script>
 <script src="assets/krs/start.js"></script>
-<script defer src="./forevye-id.js" data-app-id="mantar-pano" data-product-app="mantarpano"></script>
+<script defer src="./forevye-id.js" data-app-id="mantar-pano" data-product-app="mantarpano" data-trigger-selector="#bar .tabs button[data-tab='file']"></script>
 <script defer src="./forevye-subscriptions.js"></script>
 <script type="module" src="app.js"></script>
 </body>
